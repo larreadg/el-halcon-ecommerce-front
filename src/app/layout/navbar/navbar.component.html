@@ -1,0 +1,88 @@
+<nav class="halcon-navbar surface-0 shadow-1">
+  <div class="navbar-inner flex align-items-center gap-2 px-3 py-2">
+
+    <!-- Mobile/md izquierda: categorías -->
+    <p-button
+      icon="pi pi-bars"
+      [text]="true"
+      aria-label="Categorías"
+      class="flex lg:hidden"
+      (onClick)="abrirDrawer()"
+    />
+
+    <!-- Logo: centrado absoluto en mobile/md, flujo normal en lg+ -->
+    <a routerLink="/" class="navbar-brand flex-shrink-0 flex align-items-center">
+      <img src="logo3.png" alt="El Halcón Ferretería" class="navbar-logo" />
+    </a>
+
+    <!-- lg+: pill con texto -->
+    <p-button
+      icon="pi pi-bars"
+      label="Categorías"
+      [rounded]="true"
+      class="hidden lg:flex flex-shrink-0"
+      (onClick)="abrirDrawer()"
+    />
+
+    <!-- lg+: buscador -->
+    <div class="search-wrapper hidden lg:flex flex-1 align-items-center">
+      <input
+        pInputText
+        type="text"
+        placeholder="Buscar productos..."
+        class="search-input flex-1"
+      />
+      <p-button
+        icon="pi pi-search"
+        [rounded]="true"
+        aria-label="Buscar"
+      />
+    </div>
+
+  </div>
+</nav>
+
+<!-- Drawer lateral -->
+<p-drawer
+  [(visible)]="drawerVisible"
+  header="Explorar"
+  position="left"
+  styleClass="halcon-drawer"
+>
+  <!-- Buscador -->
+  <div class="search-drawer-wrapper mb-4">
+    <input
+      type="text"
+      placeholder="Buscar productos..."
+    />
+    <p-button icon="pi pi-search" [rounded]="true" aria-label="Buscar" />
+  </div>
+
+  <!-- Categorías -->
+  <div class="categorias-list">
+
+    @if (cargando()) {
+      @for (i of [1,2,3,4,5]; track i) {
+        <p-skeleton height="1.5rem" styleClass="mb-2" />
+      }
+    } @else {
+      @for (grupo of grupos(); track grupo.padre) {
+
+        @if (grupo.padre) {
+          <div class="grupo-padre text-sm font-semibold text-color-secondary mt-3 mb-1 px-2">
+            {{ grupo.padre }}
+          </div>
+        }
+
+        @for (cat of grupo.hijos; track cat.id) {
+          <button class="categoria-item flex align-items-center gap-2 w-full border-none bg-transparent cursor-pointer px-2 py-2 border-round text-color">
+            <i class="pi pi-tag text-primary text-sm"></i>
+            <span>{{ cat.nombre }}</span>
+          </button>
+        }
+
+      }
+    }
+
+  </div>
+</p-drawer>

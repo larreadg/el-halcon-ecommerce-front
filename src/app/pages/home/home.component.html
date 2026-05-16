@@ -1,0 +1,253 @@
+<div class="grid">
+
+<!-- Buscador mobile -->
+<div class="col-12 lg:hidden px-3 pt-4">
+  <div class="search-drawer-wrapper">
+    <input type="text" placeholder="Buscar productos..." />
+    <p-button icon="pi pi-search" [rounded]="true" aria-label="Buscar" />
+  </div>
+</div>
+
+<!-- Banner slider -->
+<section class="banner-section col-12">
+
+  @if (cargandoBanners()) {
+    <div class="banner-skeleton">
+      <p-skeleton height="100%" />
+    </div>
+  } @else {
+    <p-carousel
+      [value]="banners()"
+      [numVisible]="1"
+      [numScroll]="1"
+      [circular]="false"
+      [autoplayInterval]="10000"
+      class="banner-carousel"
+      [showNavigators]="false"
+      [showIndicators]="false"
+    >
+      <ng-template #item let-banner>
+        <div class="banner-slide">
+          <img [src]="imageBase + banner.imagen" [alt]="banner.nombre" class="banner-img" />
+        </div>
+      </ng-template>
+    </p-carousel>
+  }
+
+</section>
+
+<!-- Trust signals -->
+<section class="trust-section col-12">
+  @for (signal of trustSignals; track signal.label) {
+    <div class="trust-item">
+      <i [class]="signal.icon + ' trust-icon'"></i>
+      <span class="trust-label">{{ signal.label }}</span>
+    </div>
+  }
+</section>
+
+<!-- Productos destacados -->
+<section class="destacados-section col-12">
+
+  <div class="section-header">
+    <h2 class="section-title">
+      <span class="section-title-badge"><i class="pi pi-flag"></i></span>
+      Productos destacados
+    </h2>
+    <p-button label="Ver todos" icon="pi pi-arrow-right" iconPos="right" [text]="true" routerLink="/productos" [queryParams]="{ tags: destacadosTagId() }" size="small" />
+  </div>
+
+  @if (cargandoDestacados()) {
+    <div class="productos-skeleton-row">
+      @for (i of [1,2,3,4,5]; track i) {
+        <div class="producto-card-skeleton">
+          <p-skeleton height="180px" />
+          <p-skeleton height="1rem" class="mt-3" />
+          <p-skeleton height="1rem" width="60%" class="mt-2" />
+        </div>
+      }
+    </div>
+  } @else {
+    <p-carousel
+      [value]="destacados()"
+      [numVisible]="6"
+      [numScroll]="1"
+      [circular]="false"
+      [responsiveOptions]="carouselResponsiveOptions"
+      [showIndicators]="false"
+    >
+      <ng-template #item let-producto>
+        <ng-container *ngTemplateOutlet="productoCard; context: { $implicit: producto }" />
+      </ng-template>
+    </p-carousel>
+  }
+
+</section>
+
+<!-- Ofertas -->
+@if (!cargandoOfertas() && ofertas().length > 0) {
+  <section class="ofertas-section col-12">
+
+    <div class="section-header">
+      <h2 class="section-title">
+        <span class="section-title-badge"><i class="pi pi-percentage"></i></span>
+        Ofertas y descuentos
+      </h2>
+      <p-button label="Ver todos" icon="pi pi-arrow-right" iconPos="right" [text]="true" routerLink="/productos" [queryParams]="{ ofertas: true }" size="small" />
+    </div>
+
+    <p-carousel
+      [value]="ofertas()"
+      [numVisible]="6"
+      [numScroll]="1"
+      [circular]="false"
+      [responsiveOptions]="carouselResponsiveOptions"
+      [showIndicators]="false"
+    >
+      <ng-template #item let-producto>
+        <ng-container *ngTemplateOutlet="productoCard; context: { $implicit: producto }" />
+      </ng-template>
+    </p-carousel>
+
+  </section>
+}
+@if (cargandoOfertas()) {
+  <section class="ofertas-section col-12">
+    <h2 class="section-title">Ofertas y descuentos</h2>
+    <div class="productos-skeleton-row">
+      @for (i of [1,2,3,4,5]; track i) {
+        <div class="producto-card-skeleton">
+          <p-skeleton height="180px" />
+          <p-skeleton height="1rem" class="mt-3" />
+          <p-skeleton height="1rem" width="60%" class="mt-2" />
+        </div>
+      }
+    </div>
+  </section>
+}
+
+<!-- Categorías -->
+<section class="categorias-section col-12">
+
+  <h2 class="section-title">
+    <span class="section-title-badge"><i class="pi pi-tag"></i></span>
+    Explorá por categoría</h2>
+
+  @if (cargandoCategorias()) {
+    <div class="marcas-skeleton-row">
+      @for (i of [1,2,3,4,5,6,7,8]; track i) {
+        <div class="marca-card-skeleton">
+          <p-skeleton height="72px" borderRadius="8px" />
+          <p-skeleton height="0.75rem" width="60%" class="mt-2" />
+        </div>
+      }
+    </div>
+  } @else {
+    <p-carousel
+      [value]="categoriasPadre()"
+      [numVisible]="8"
+      [numScroll]="1"
+      [circular]="false"
+      [responsiveOptions]="marcasResponsiveOptions"
+      [showIndicators]="false"
+    >
+      <ng-template #item let-cat>
+        <div class="categoria-carousel-card">
+          <div class="cat-inicial">
+            <span>{{ cat.nombre.charAt(0).toUpperCase() }}</span>
+          </div>
+          <p class="cat-carousel-nombre">{{ cat.nombre }}</p>
+        </div>
+      </ng-template>
+    </p-carousel>
+  }
+
+</section>
+
+<!-- Marcas -->
+<section class="marcas-section col-12">
+
+  <h2 class="section-title">
+    <span class="section-title-badge"><i class="pi pi-star"></i></span>
+    Nuestras marcas</h2>
+
+  @if (cargandoMarcas()) {
+    <div class="marcas-skeleton-row">
+      @for (i of [1,2,3,4,5,6,7]; track i) {
+        <div class="marca-card-skeleton">
+          <p-skeleton height="72px" borderRadius="8px" />
+          <p-skeleton height="0.75rem" width="60%" class="mt-2" />
+        </div>
+      }
+    </div>
+  } @else {
+    <p-carousel
+      [value]="marcas()"
+      [numVisible]="8"
+      [numScroll]="1"
+      [circular]="false"
+      [responsiveOptions]="marcasResponsiveOptions"
+      [showIndicators]="false"
+    >
+      <ng-template #item let-marca>
+        <div class="marca-card">
+          @if (marca.imagen) {
+            <div class="marca-img-wrapper">
+              <img [src]="imageBase + marca.imagen" [alt]="marca.nombre" class="marca-img" />
+            </div>
+          } @else {
+            <div class="marca-img-placeholder">
+              <span>{{ marca.nombre.charAt(0) }}</span>
+            </div>
+          }
+          <p class="marca-nombre">{{ marca.nombre }}</p>
+        </div>
+      </ng-template>
+    </p-carousel>
+  }
+
+</section>
+
+</div>
+
+<!-- Template reutilizable de card de producto -->
+<ng-template #productoCard let-producto>
+  <div class="producto-card">
+
+    <div class="card-img-wrapper">
+      @if (producto.imagenes.length > 0) {
+        <img
+          [src]="imageBase + producto.imagenes[0].imagen"
+          [alt]="producto.nombre"
+          class="card-img"
+        />
+      } @else {
+        <div class="card-img-placeholder">
+          <i class="pi pi-image"></i>
+        </div>
+      }
+      @if (producto.descuento > 0) {
+        <span class="card-badge-descuento">-{{ producto.descuento }}%</span>
+      }
+    </div>
+
+    <div class="card-body">
+      <p class="card-nombre" [title]="producto.nombre">{{ producto.nombre }}</p>
+
+      <div class="card-footer">
+        <div class="card-precios">
+          <span class="card-precio-tachado" [style.visibility]="producto.descuento > 0 ? 'visible' : 'hidden'">
+            Gs. {{ producto.precio | number:'1.0-0' }}
+          </span>
+          <span class="card-precio-final">Gs. {{ producto.precio_final | number:'1.0-0' }}</span>
+        </div>
+        <div class="card-acciones">
+          <a [href]="whatsappProductoUrl(producto)" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-link">
+            <p-button icon="pi pi-whatsapp" size="small" class="btn-whatsapp" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</ng-template>

@@ -1,0 +1,72 @@
+:host {
+  display: block;
+}
+
+.halcon-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  border-bottom: 1px solid var(--p-surface-200);
+  min-height: var(--navbar-height);
+  display: flex;
+  flex-direction: column;
+
+  .navbar-inner {
+    flex: 1;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+
+    @media (min-width: 1200px) {
+      width: 70%;
+    }
+
+    @media (max-width: 991px) {
+      justify-content: space-between;
+
+      .navbar-brand {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: auto;
+      }
+    }
+  }
+
+  .navbar-logo {
+    height: 52px;
+
+    @media (min-width: 992px) {
+      height: 68px;
+    }
+  }
+
+  .search-wrapper {
+    // Sobrescribir CSS vars del input para que no tenga borde propio
+    --p-inputtext-border-color: transparent;
+    --p-inputtext-hover-border-color: transparent;
+    --p-inputtext-focus-border-color: transparent;
+    --p-inputtext-shadow: none;
+    --p-inputtext-focus-ring-shadow: none;
+    --p-inputtext-focus-ring-width: 0px;
+    --p-inputtext-background: transparent;
+    --p-inputtext-filled-background: transparent;
+
+    border: 1px solid var(--p-surface-300);
+    border-radius: 9999px;
+    padding: 0.2rem 0.2rem 0.2rem 1rem;
+    transition: border-color 0.2s;
+
+    &:focus-within {
+      border-color: var(--p-primary-500);
+    }
+
+    .search-input {
+      min-width: 0;
+    }
+  }
+}
+

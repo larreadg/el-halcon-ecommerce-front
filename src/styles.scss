@@ -1,0 +1,167 @@
+@font-face {
+  font-family: 'Google Sans';
+  src: url('/GoogleSans-VariableFont_GRAD,opsz,wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Google Sans';
+  src: url('/GoogleSans-Italic-VariableFont_GRAD,opsz,wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@import "primeicons/primeicons.css";
+@import "primeflex/primeflex.css";
+
+:root {
+  --p-font-family: 'Google Sans', system-ui, sans-serif;
+  --navbar-height: 68px;
+
+  @media (min-width: 992px) {
+    --navbar-height: 84px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+// Forzar herencia de fuente en elementos nativos que no la heredan por defecto
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--p-font-family);
+  overflow-x: hidden;
+}
+
+// ── Carousel: botones de navegación como overlay ─────────────────────────────
+.p-carousel {
+  overflow: hidden;
+
+  .p-carousel-content {
+    position: relative;
+  }
+
+  .p-carousel-prev-button,
+  .p-carousel-next-button,
+  .p-carousel-prev-button:hover,
+  .p-carousel-next-button:hover,
+  .p-carousel-prev-button:active,
+  .p-carousel-next-button:active,
+  .p-carousel-prev-button:disabled,
+  .p-carousel-next-button:disabled,
+  .p-carousel-prev-button[disabled],
+  .p-carousel-next-button[disabled] {
+    position: absolute !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    margin: auto !important;
+    z-index: 2;
+    width: 2rem !important;
+    height: 2rem !important;
+    min-width: 2rem !important;
+    min-height: 2rem !important;
+    max-width: 2rem !important;
+    max-height: 2rem !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 50% !important;
+    overflow: hidden;
+    transform: none !important;
+  }
+
+  .p-carousel-prev-button,
+  .p-carousel-next-button {
+    background: rgba(255, 255, 255, 0.92) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    color: #333 !important;
+    transition: background 0.2s, box-shadow 0.2s;
+
+    &:hover {
+      background: #fff !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    &:disabled,
+    &[disabled] {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    svg {
+      width: 0.875rem;
+      height: 0.875rem;
+      flex-shrink: 0;
+    }
+  }
+
+  .p-carousel-prev-button { left: 0.4rem; }
+  .p-carousel-next-button { right: 0.4rem; }
+}
+
+// ── Drawer de exploración ─────────────────────────────────────────────────────
+// Los estilos van aquí (global) porque p-drawer renderiza en un portal fuera del
+// árbol del componente, así que :host ::ng-deep no los alcanza.
+
+.search-drawer-wrapper {
+  --p-inputtext-border-color: transparent;
+  --p-inputtext-hover-border-color: transparent;
+  --p-inputtext-focus-border-color: transparent;
+  --p-inputtext-shadow: none;
+  --p-inputtext-focus-ring-shadow: none;
+  --p-inputtext-focus-ring-width: 0px;
+  --p-inputtext-background: transparent;
+
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--p-surface-300);
+  border-radius: 9999px;
+  padding: 0.2rem 0.2rem 0.2rem 1rem;
+  transition: border-color 0.2s;
+
+  &:focus-within {
+    border-color: var(--p-primary-500);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+  }
+}
+
+.grupo-padre {
+  color: var(--p-text-muted-color);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.7rem;
+  padding: 0 0.5rem;
+}
+
+.categoria-item {
+  width: 100%;
+  text-align: left;
+  border-radius: 6px;
+  transition: background 0.15s;
+
+  &:hover {
+    background: var(--p-surface-100);
+  }
+}

@@ -1,0 +1,43 @@
+<footer class="footer">
+  <div class="footer-inner">
+
+    <div class="footer-logo">
+      <img src="/logo1.png" alt="El Halcón Ferretería" class="footer-logo-img" />
+    </div>
+
+    <div class="footer-info">
+      @if (parametros()['direccion']) {
+        <div class="footer-row">
+          <i class="pi pi-map-marker"></i>
+          <span>{{ parametros()['direccion'] }}</span>
+        </div>
+      }
+      @if (parametros()['horario_atencion']) {
+        <div class="footer-row">
+          <i class="pi pi-clock"></i>
+          <span>{{ parametros()['horario_atencion'] }}</span>
+        </div>
+      }
+      @if (parametros()['google_maps']) {
+        <div class="footer-row">
+          <i class="pi pi-directions"></i>
+          <a [href]="googleMapsUrl" target="_blank" rel="noopener" class="footer-link">
+            Cómo llegar
+          </a>
+        </div>
+      }
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© {{ currentYear }} El Halcón Ferretería. Todos los derechos reservados.</span>
+  </div>
+</footer>
+
+<!-- Botón flotante de WhatsApp -->
+@if (parametros()['whatsapp']) {
+  <a [href]="whatsappUrl" target="_blank" rel="noopener" class="whatsapp-fab" aria-label="Contactar por WhatsApp">
+    <i class="pi pi-whatsapp"></i>
+  </a>
+}

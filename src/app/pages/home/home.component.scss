@@ -1,0 +1,396 @@
+// .banner-section {
+//   padding-block: 1.5rem;
+// }
+
+.banner-skeleton {
+  width: 100%;
+  aspect-ratio: 2100 / 600;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.banner-slide {
+  a {
+    display: block;
+  }
+}
+
+.banner-img {
+  width: 100%;
+  aspect-ratio: 2100 / 600;
+  object-fit: cover;
+  display: block;
+
+  @media (max-width: 767px) {
+    border-radius: 0;
+  }
+}
+
+// ── Trust signals ─────────────────────────────────────────────────────────────
+
+.trust-section {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+  background: #03045e;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  margin-block: 1rem;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1.5rem;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 500;
+
+  &:not(:last-child) {
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  @media (max-width: 767px) {
+    flex-basis: 50%;
+    justify-content: center;
+    border-right: none !important;
+
+    &:nth-child(1), &:nth-child(2) {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+  }
+}
+
+.trust-icon {
+  font-size: 1.2rem;
+  color: #f97316;
+  flex-shrink: 0;
+}
+
+.trust-label {
+  white-space: nowrap;
+
+  @media (max-width: 480px) {
+    white-space: normal;
+    font-size: 0.78rem;
+  }
+}
+
+// ── Productos destacados ──────────────────────────────────────────────────────
+
+.destacados-section,
+.ofertas-section {
+  padding-block: 1rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: 1rem;
+  margin-block: 1rem;
+}
+
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 1rem;
+  color: var(--p-text-color);
+}
+
+.section-header .section-title {
+  margin: 0;
+}
+
+.section-title-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 6px;
+  background: var(--p-primary-color);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.productos-skeleton-row {
+  display: flex;
+  gap: 1rem;
+
+  .producto-card-skeleton {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+// ── Categorías ────────────────────────────────────────────────────────────────
+
+.categorias-section {
+  padding-block: 1rem;
+}
+
+.categoria-carousel-card {
+  margin: 0 0.5rem;
+  height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 0.75rem;
+  border: 1px solid var(--p-surface-200);
+  border-radius: 10px;
+  background: var(--p-surface-0);
+  cursor: pointer;
+  transition: box-shadow 0.2s, border-color 0.2s;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-color: var(--p-primary-300);
+  }
+}
+
+.cat-inicial {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  background: var(--p-surface-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--p-text-muted-color);
+  text-transform: uppercase;
+}
+
+.cat-carousel-nombre {
+  margin: 0;
+  width: 100%;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--p-text-muted-color);
+  text-align: center;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+// Card
+.producto-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  margin: 0 0.5rem;
+  border: 1px solid var(--p-surface-200);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--p-surface-0);
+  transition: box-shadow 0.2s;
+
+  &:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.card-img-wrapper {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--p-surface-100);
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s;
+
+  .producto-card:hover & {
+    transform: scale(1.04);
+  }
+}
+
+.card-img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--p-text-muted-color);
+  font-size: 2rem;
+}
+
+.card-badge-descuento {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  background: var(--p-primary-color);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+}
+
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.75rem;
+}
+
+.card-nombre {
+  margin: 0 0 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--p-text-color);
+  min-height: 2.3em;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.card-precios {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.card-acciones {
+  display: flex;
+  flex-shrink: 0;
+
+  @media (max-width: 767px) {
+    display: none;
+  }
+}
+
+.btn-whatsapp-link {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+.btn-whatsapp {
+  --p-button-primary-background: #25D366;
+  --p-button-primary-hover-background: #1da851;
+  --p-button-primary-active-background: #1da851;
+  --p-button-primary-border-color: #25D366;
+  --p-button-primary-hover-border-color: #1da851;
+  --p-button-primary-active-border-color: #1da851;
+}
+
+.card-precio-tachado {
+  font-size: 0.75rem;
+  color: var(--p-text-muted-color);
+  text-decoration: line-through;
+}
+
+.card-precio-final {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--p-text-color);
+}
+
+// ── Marcas ────────────────────────────────────────────────────────────────────
+
+.marcas-section {
+  padding-block: 1rem;
+}
+
+.marcas-skeleton-row {
+  display: flex;
+  gap: 1rem;
+
+  .marca-card-skeleton {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+
+.marca-card {
+  margin: 0 0.5rem;
+  height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 0.75rem;
+  border: 1px solid var(--p-surface-200);
+  border-radius: 10px;
+  background: var(--p-surface-0);
+  cursor: pointer;
+  transition: box-shadow 0.2s, border-color 0.2s;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-color: var(--p-primary-300);
+  }
+}
+
+.marca-img-wrapper {
+  width: 100%;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.marca-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.marca-img-placeholder {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  background: var(--p-surface-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--p-text-muted-color);
+  text-transform: uppercase;
+}
+
+.marca-nombre {
+  margin: 0;
+  width: 100%;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--p-text-muted-color);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
