@@ -77,16 +77,12 @@ export class HomeComponent implements OnInit {
   ];
 
   readonly carouselResponsiveOptions = [
-    { breakpoint: '1199px', numVisible: 5, numScroll: 1 },
-    { breakpoint: '991px',  numVisible: 4, numScroll: 1 },
+    { breakpoint: '1199px', numVisible: 4, numScroll: 1 },
+    { breakpoint: '991px',  numVisible: 3, numScroll: 1 },
     { breakpoint: '767px',  numVisible: 2, numScroll: 1 },
   ];
 
-  readonly marcasResponsiveOptions = [
-    { breakpoint: '1199px', numVisible: 6, numScroll: 1 },
-    { breakpoint: '991px',  numVisible: 4, numScroll: 1 },
-    { breakpoint: '767px',  numVisible: 2, numScroll: 1 },
-  ];
+  readonly marcasResponsiveOptions = this.carouselResponsiveOptions;
 
   ngOnInit(): void {
     this.bannersService.getAll().subscribe({
