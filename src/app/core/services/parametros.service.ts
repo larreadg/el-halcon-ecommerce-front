@@ -3,11 +3,12 @@ import { HttpClient } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
 import { Parametro, ParametrosMap } from '../models/parametro.model';
 import { HalconApiResponse } from '../models/banner.model';
+import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class ParametrosService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = 'http://localhost:8000/api/public';
+  private readonly baseUrl = environment.apiUrl;
 
   getAll(): Observable<Parametro[]> {
     return this.http

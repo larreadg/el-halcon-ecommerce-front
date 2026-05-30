@@ -1,0 +1,240 @@
+:host {
+  display: block;
+}
+
+// bottom padding 3rem/4rem exceeds PrimeFlex scale (p-8 = 2rem)
+.buscar-page {
+  padding: 1.5rem 1rem 3rem;
+
+  @media (min-width: 992px) {
+    padding: 2rem 1rem 4rem;
+  }
+}
+
+// ── HERO ─────────────────────────────────────────────────────────────────────
+
+// padding-bottom y border-bottom no tienen equivalente exacto en PrimeFlex
+.buscar-hero {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--p-surface-200);
+}
+
+// font-size, letter-spacing, text-transform — tipografía sin equivalente en PrimeFlex
+.hero-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin: 0 0 0.2rem;
+}
+
+// clamp() — no PrimeFlex equivalent
+.hero-title {
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--p-text-color);
+}
+
+// ── HERO — contexto visual (marca / tipo) ────────────────────────────────────
+
+// dimensiones fijas + border-radius — no PrimeFlex equivalent
+.hero-marca-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  border: 1px solid var(--p-surface-200);
+  background: var(--p-surface-50);
+  overflow: hidden;
+}
+
+// max-width/max-height/object-fit — no PrimeFlex equivalent
+.hero-marca-thumb-img {
+  max-width: 36px;
+  max-height: 36px;
+  object-fit: contain;
+}
+
+.hero-inicial {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+// dimensiones fijas + background tintado — no PrimeFlex equivalent
+.hero-tipo-chip {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: rgba(249, 115, 22, 0.1);
+  color: var(--color-primary);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+// ── TOOLBAR ──────────────────────────────────────────────────────────────────
+
+// mt-4/p-4 moved to HTML; visual styles stay here
+.buscar-toolbar {
+  border: 1px solid rgba(249, 115, 22, 0.12);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(4px);
+}
+
+// flex/align/gap moved to HTML
+// PrimeNG token overrides must stay in SCSS
+// asymmetric padding (0.3rem/1rem) — no PrimeFlex equivalent
+.search-bar {
+  --p-inputtext-border-color: transparent;
+  --p-inputtext-hover-border-color: transparent;
+  --p-inputtext-focus-border-color: transparent;
+  --p-inputtext-shadow: none;
+  --p-inputtext-focus-ring-shadow: none;
+  --p-inputtext-focus-ring-width: 0;
+  --p-inputtext-background: transparent;
+  --p-inputtext-filled-background: transparent;
+
+  padding: 0.3rem 0.3rem 0.3rem 1rem;
+  border: 1px solid var(--p-surface-300);
+  border-radius: 999px;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &:focus-within {
+    border-color: var(--p-primary-500);
+    box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.12);
+  }
+}
+
+// flex: 1 — no PrimeFlex equivalent; min-width: 0 — prevents flex overflow
+.search-input {
+  flex: 1;
+  min-width: 0;
+}
+
+// sr-only — oculta label visualmente pero accesible para lectores de pantalla
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// grid-template-columns with repeat(3, minmax()) — PrimeFlex 12-col cannot replicate
+// gap 0.85rem — between gap-3 (0.75rem) and gap-4 (1rem), no exact PrimeFlex match
+// mt-4 moved to HTML
+.filters-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+
+  @media (max-width: 991px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// grid-column: 1 / -1 — spans all columns so el botón puede alinearse a la derecha
+.filters-actions {
+  grid-column: 1 / -1;
+}
+
+// flex/flex-column moved to HTML
+// gap 0.45rem — too small for PrimeFlex scale (gap-1=0.25rem, gap-2=0.5rem)
+.filter-field {
+  gap: 0.45rem;
+
+  span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--p-text-muted-color);
+  }
+}
+
+// ── RESULTADOS ───────────────────────────────────────────────────────────────
+
+.resultados-copy {
+  color: var(--p-text-muted-color);
+}
+
+// p-chip orange pill style — override PrimeNG default via ::ng-deep
+:host ::ng-deep .filter-chip.p-chip {
+  background: rgba(249, 115, 22, 0.1);
+  color: #b45309;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0 0.6rem 0 0.9rem;
+  min-height: 2rem;
+
+  .p-chip-remove-icon {
+    color: #b45309;
+    opacity: 0.7;
+    font-size: 0.75rem;
+    margin-left: 0.35rem;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+// ── PRODUCTOS GRID ───────────────────────────────────────────────────────────
+
+// repeat(4, minmax()) + custom breakpoints — PrimeFlex grid cannot replicate
+.productos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+
+  @media (max-width: 1199px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (max-width: 767px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// Skeleton card: border-radius + shadow — matches real card appearance
+.card-skeleton-shell {
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--p-surface-0);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+// ── ESTADO VACÍO ─────────────────────────────────────────────────────────────
+
+// flex/flex-column/align/gap/text-center moved to HTML
+// padding 3rem exceeds PrimeFlex scale (p-8=2rem)
+.estado-vacio {
+  padding: 3rem 1.5rem;
+  border: 1px dashed var(--p-surface-300);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at top, rgba(249, 115, 22, 0.12), transparent 35%),
+    #fff;
+
+  h2,
+  p {
+    margin: 0;
+  }
+
+  p {
+    max-width: 52ch; // ch unit — no PrimeFlex equivalent
+    color: var(--p-text-muted-color);
+    line-height: 1.6;
+  }
+}
+
+.estado-vacio-icon {
+  font-size: 2rem;
+  color: var(--p-primary-500);
+}

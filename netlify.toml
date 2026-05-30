@@ -1,0 +1,14 @@
+[build]
+  publish = "dist/el-halcon-ecommerce-front/browser"
+  command = "npm run build"
+
+# Edge function para OG tags de productos — solo se activa para bots scrapers
+[[edge_functions]]
+  function = "og-product"
+  path = "/item/:id"
+
+# SPA fallback: todas las rutas no encontradas sirven index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

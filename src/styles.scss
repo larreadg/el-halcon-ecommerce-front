@@ -20,6 +20,8 @@
 :root {
   --p-font-family: 'Google Sans', system-ui, sans-serif;
   --navbar-height: 56px;
+  --color-primary: #f97316;
+  --color-secondary: #03045e;
 
   @media (min-width: 992px) {
     --navbar-height: 68px;
@@ -45,11 +47,13 @@ body {
   min-height: 100%;
   font-family: var(--p-font-family);
   overflow-x: hidden;
+  background: #f8f9fa;
 }
 
 // ── Carousel: botones de navegación como overlay ─────────────────────────────
 .p-carousel {
   overflow: hidden;
+  touch-action: pan-y;
 
   .p-carousel-content {
     position: relative;
@@ -112,6 +116,12 @@ body {
 
   .p-carousel-prev-button { left: 0.4rem; }
   .p-carousel-next-button { right: 0.4rem; }
+
+  .p-carousel-items-container,
+  .p-carousel-item,
+  * {
+    touch-action: pan-y;
+  }
 }
 
 // ── Drawer de exploración ─────────────────────────────────────────────────────
@@ -159,6 +169,8 @@ body {
   width: 100%;
   text-align: left;
   border-radius: 6px;
+  text-decoration: none;
+  color: inherit;
   transition: background 0.15s;
 
   &:hover {

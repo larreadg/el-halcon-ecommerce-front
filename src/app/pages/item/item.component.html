@@ -1,1 +1,221 @@
-<p>item</p>
+<section class="item-page">
+  <div class="item-shell">
+
+    @if (cargando()) {
+      <div class="mb-3">
+        <p-skeleton width="220px" height="1rem" />
+      </div>
+      <div class="item-hero-skeleton">
+        <div class="gallery-skeleton">
+          <p-skeleton width="100%" height="100%" styleClass="border-round-xl" />
+        </div>
+        <div class="summary-skeleton flex flex-column gap-3">
+          <p-skeleton width="160px" height="1rem" />
+          <p-skeleton width="95%" height="2rem" />
+          <p-skeleton width="75%" height="2rem" />
+          <p-skeleton width="50%" height="1rem" />
+          <p-skeleton width="40%" height="3rem" />
+          <p-skeleton width="100%" height="3.5rem" styleClass="border-round-xl" />
+          <p-skeleton width="100%" height="5rem" />
+        </div>
+      </div>
+
+    } @else if (notFound()) {
+      <div class="estado-vacio flex flex-column align-items-start gap-3 p-8">
+        <p-tag value="Detalle no disponible" severity="warn" />
+        <h1>No encontramos este producto</h1>
+        <p>Puede que haya sido despublicado o que el enlace ya no sea válido.</p>
+        <a routerLink="/buscar/productos" class="volver-link">Volver al catálogo</a>
+      </div>
+
+    } @else if (producto(); as producto) {
+
+      <nav class="breadcrumbs flex flex-wrap align-items-center gap-2 text-sm mb-4" aria-label="Breadcrumb">
+        <a routerLink="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <a routerLink="/buscar/productos">Catálogo</a>
+        <span aria-hidden="true">/</span>
+        @if (producto.categoria_padre_id && producto.categoria_padre_nombre) {
+          <a [routerLink]="['/buscar/categorias', producto.categoria_padre_id]">{{ producto.categoria_padre_nombre }}</a>
+          <span aria-hidden="true">/</span>
+        }
+        <a [routerLink]="['/buscar/categorias', producto.categoria_id]">{{ producto.categoria_nombre }}</a>
+      </nav>
+
+      <div class="item-hero">
+
+        <!-- ── GALERÍA ────────────────────────────────────── -->
+        <section class="gallery-panel p-3" aria-label="Galería de imágenes del producto">
+          <div class="gallery-inner flex gap-3">
+
+            @if (producto.imagenes.length > 1) {
+              <div class="thumbs-col flex flex-shrink-0" role="list" aria-label="Miniaturas del producto">
+                @for (imagen of producto.imagenes; track imagen.id) {
+                  <button
+                    type="button"
+                    class="thumb-btn flex-shrink-0"
+                    [class.is-active]="$index === imagenActiva()"
+                    (click)="seleccionarImagen($index)"
+                    [attr.aria-label]="'Ver imagen ' + ($index + 1)"
+                    [attr.aria-pressed]="$index === imagenActiva()"
+                    role="listitem"
+                  >
+                    <img
+                      [src]="imageBase + imagen.imagen"
+                      [alt]="producto.nombre + ', imagen ' + ($index + 1)"
+                    />
+                  </button>
+                }
+              </div>
+            }
+
+            <div class="gallery-main flex align-items-center justify-content-center">
+              @if (imagenPrincipal(); as imagen) {
+                <img
+                  [src]="imageBase + imagen.imagen"
+                  [alt]="producto.nombre"
+                  class="gallery-image"
+                />
+              } @else {
+                <div class="gallery-placeholder flex align-items-center justify-content-center w-full">
+                  <i class="pi pi-image" aria-hidden="true"></i>
+                </div>
+              }
+
+              @if (producto.descuento > 0) {
+                <p-tag
+                  [value]="'-' + producto.descuento + '%'"
+                  severity="danger"
+                  styleClass="discount-badge"
+                />
+              }
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ── PANEL DE INFORMACIÓN ───────────────────────── -->
+        <aside class="info-panel">
+
+          @if (producto.etiquetas.length > 0) {
+            <div class="flex flex-wrap gap-2 mb-3">
+              @for (etiqueta of producto.etiquetas; track etiqueta.id) {
+                <p-tag [value]="etiqueta.nombre" severity="warn" />
+              }
+            </div>
+          }
+
+          <h1 class="product-title">{{ producto.nombre }}</h1>
+
+          <div class="flex align-items-center flex-wrap gap-4 mt-2">
+            @if (producto.codigo) {
+              <span class="meta-item flex align-items-center gap-1 text-sm">
+                <span class="font-semibold">Código:</span>
+                <span>{{ producto.codigo }}</span>
+                <p-button
+                  icon="pi pi-copy"
+                  [text]="true"
+                  [rounded]="true"
+                  size="small"
+                  aria-label="Copiar código del producto"
+                  pTooltip="Copiar código"
+                  tooltipPosition="top"
+                  (onClick)="copiarCodigo()"
+                />
+              </span>
+            }
+            <span class="meta-item flex align-items-center gap-1 text-sm">
+              <span class="font-semibold">Categoría:</span>
+              <a [routerLink]="['/buscar/categorias', producto.categoria_id]" class="meta-link">
+                {{ producto.categoria_nombre }}
+              </a>
+            </span>
+          </div>
+
+          <div class="price-row flex align-items-end justify-content-between mt-4 gap-3">
+            <div class="price-block flex flex-column">
+              @if (producto.descuento > 0) {
+                <div class="price-old">Gs. {{ producto.precio | number:'1.0-0' }}</div>
+              }
+              <div class="price-final">Gs. {{ producto.precio_final | number:'1.0-0' }}</div>
+            </div>
+
+            @if (producto.marca_imagen) {
+              <img
+                class="brand-logo flex-shrink-0"
+                [src]="imageBase + producto.marca_imagen"
+                [alt]="'Logo de ' + producto.marca_nombre"
+              />
+            } @else {
+              <a [routerLink]="['/buscar/marcas', producto.marca_id]" class="brand-text-link">
+                {{ producto.marca_nombre }}
+              </a>
+            }
+          </div>
+
+          <p class="price-note mt-1">Confirme la cotización al realizar la compra.</p>
+
+          <a
+            [href]="whatsappUrl()"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="whatsapp-cta flex flex-column gap-1 py-4 px-5 mt-5"
+            [ngClass]="{ 'is-disabled': !whatsappDisponible() }"
+            [attr.aria-disabled]="!whatsappDisponible()"
+          >
+            <span class="cta-main flex align-items-center gap-2">
+              <i class="pi pi-whatsapp" aria-hidden="true"></i>
+              Consultar por WhatsApp
+            </span>
+            <span class="cta-sub">Pedí stock, medios de pago y cotización personalizada</span>
+          </a>
+
+        </aside>
+      </div>
+
+      <!-- ── SECCIÓN INFERIOR: DESCRIPCIÓN + RESUMEN ────── -->
+      <div class="content-grid mt-5">
+        <article class="content-card p-6">
+          <div class="section-heading mb-3">
+            <span class="section-kicker">Descripción</span>
+            <h2>Qué incluye este producto</h2>
+          </div>
+          @if (descripcionParrafos().length > 0) {
+            <div class="descripcion-cuerpo" [class.clamped]="hayDescripcionLarga() && !verMasDescripcion()">
+              @for (parrafo of descripcionParrafos(); track $index) {
+                <p class="description-text">{{ parrafo }}</p>
+              }
+            </div>
+            @if (hayDescripcionLarga()) {
+              <p-button
+                [label]="verMasDescripcion() ? 'Ver menos' : 'Ver más'"
+                [icon]="verMasDescripcion() ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"
+                iconPos="right"
+                [text]="true"
+                severity="secondary"
+                size="small"
+                class="mt-2"
+                (onClick)="verMasDescripcion.set(!verMasDescripcion())"
+              />
+            }
+          } @else {
+            <p class="text-color-secondary">No hay descripción disponible para este producto todavía.</p>
+          }
+        </article>
+
+        <aside class="content-card highlight-card p-6">
+          <div class="section-heading mb-3">
+            <span class="section-kicker">Consulta rápida</span>
+            <h2>Resumen comercial</h2>
+          </div>
+          <ul class="highlights-list m-0 pl-5">
+            <li>Consultá por stock y plazo de entrega en tiempo real.</li>
+            <li>Solicitá cotización del producto con el código exacto.</li>
+            <li>Coordiná compra y retiro directamente con el equipo comercial.</li>
+          </ul>
+        </aside>
+      </div>
+
+    }
+  </div>
+</section>

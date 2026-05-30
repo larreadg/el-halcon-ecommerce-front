@@ -1,0 +1,200 @@
+<section class="buscar-page">
+
+  <!-- ── HERO ──────────────────────────────────────────────────────────────── -->
+  <header class="buscar-hero flex align-items-center gap-3">
+    @if (scope() === 'marca') {
+      @if (marcaActual(); as marca) {
+        <div class="hero-marca-thumb flex align-items-center justify-content-center flex-shrink-0">
+          @if (marca.imagen) {
+            <img [src]="imageBase + marca.imagen" [alt]="'Logo de ' + marca.nombre" class="hero-marca-thumb-img" />
+          } @else {
+            <span class="hero-inicial">{{ marca.nombre.charAt(0).toUpperCase() }}</span>
+          }
+        </div>
+      }
+    }
+    @if (scope() === 'tipo') {
+      <div class="hero-tipo-chip flex align-items-center justify-content-center flex-shrink-0">
+        <i class="pi pi-tag" aria-hidden="true"></i>
+      </div>
+    }
+    <div>
+      <p class="hero-eyebrow m-0">
+        @if (scope() === 'general') { Catálogo }
+        @else { {{ etiquetaContexto() }} }
+      </p>
+      <h1 class="hero-title m-0">{{ titulo() }}</h1>
+    </div>
+  </header>
+
+  <!-- ── TOOLBAR ────────────────────────────────────────────────────────────── -->
+  <section class="buscar-toolbar mt-4 p-4">
+    <div class="search-bar flex align-items-center gap-2">
+      <label for="busqueda-catalogo" class="sr-only">Buscar por nombre o descripción</label>
+      <input
+        pInputText
+        id="busqueda-catalogo"
+        type="text"
+        placeholder="Buscar por nombre o descripción..."
+        class="search-input"
+        [value]="nombreDraft()"
+        (input)="actualizarNombre($event)"
+        (keydown.enter)="buscarPorNombre()"
+        aria-label="Buscar por nombre o descripción"
+      />
+      <p-button
+        icon="pi pi-search"
+        [rounded]="true"
+        aria-label="Buscar"
+        (onClick)="buscarPorNombre()"
+      />
+    </div>
+
+    <div class="filters-row mt-4">
+      @if (mostrarFiltroMarca()) {
+        <label class="filter-field flex flex-column">
+          <span>Marca</span>
+          <p-select
+            [options]="opcionesMarca()"
+            optionLabel="nombre"
+            optionValue="id"
+            [ngModel]="marcaFiltroId()"
+            (ngModelChange)="cambiarMarca($event)"
+            placeholder="Todas las marcas"
+            [showClear]="true"
+            [disabled]="cargandoCatalogos() || cargandoFiltrosContexto()"
+            styleClass="w-full"
+          />
+        </label>
+      }
+
+      @if (mostrarFiltroTipo()) {
+        <label class="filter-field flex flex-column">
+          <span>Tipo de producto</span>
+          <p-select
+            [options]="opcionesTipo()"
+            optionLabel="nombre"
+            optionValue="id"
+            [ngModel]="tipoFiltroId()"
+            (ngModelChange)="cambiarTipo($event)"
+            placeholder="Todos los tipos"
+            [showClear]="true"
+            [disabled]="cargandoCatalogos() || cargandoFiltrosContexto()"
+            styleClass="w-full"
+          />
+        </label>
+      }
+
+      <label class="filter-field flex flex-column">
+        <span>Ordenar por</span>
+        <p-select
+          [options]="ordenOpciones"
+          optionLabel="label"
+          optionValue="value"
+          [ngModel]="orden()"
+          (ngModelChange)="cambiarOrden($event)"
+          placeholder="Relevancia"
+          [showClear]="true"
+          styleClass="w-full"
+        />
+      </label>
+
+      <div class="filters-actions flex align-items-end justify-content-end">
+        <p-button
+          label="Limpiar"
+          icon="pi pi-filter-slash"
+          [text]="true"
+          (onClick)="limpiarFiltros()"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RESULTADOS ─────────────────────────────────────────────────────────── -->
+  <section class="resultados-section mt-5">
+    <div class="flex flex-column md:flex-row align-items-start justify-content-between gap-3 mb-4">
+      <p class="resultados-copy m-0">{{ resumenResultados() }}</p>
+
+      <div class="flex flex-wrap gap-2">
+        @if (nombreAplicado()) {
+          <p-chip
+            [label]="'Búsqueda: ' + (nombreAplicado() ?? '')"
+            [removable]="true"
+            (onRemove)="limpiarBusqueda()"
+            styleClass="filter-chip"
+          />
+        }
+        @if (mostrarFiltroMarca() && marcaFiltroNombre()) {
+          <p-chip
+            [label]="'Marca: ' + (marcaFiltroNombre() ?? '')"
+            [removable]="true"
+            (onRemove)="cambiarMarca(null)"
+            styleClass="filter-chip"
+          />
+        }
+        @if (mostrarFiltroTipo() && tipoFiltroNombre()) {
+          <p-chip
+            [label]="'Tipo: ' + (tipoFiltroNombre() ?? '')"
+            [removable]="true"
+            (onRemove)="cambiarTipo(null)"
+            styleClass="filter-chip"
+          />
+        }
+        @if (orden()) {
+          <p-chip
+            [label]="'Orden: ' + (orden() === 'precio_asc' ? 'Precio ↑' : 'Precio ↓')"
+            [removable]="true"
+            (onRemove)="cambiarOrden(null)"
+            styleClass="filter-chip"
+          />
+        }
+      </div>
+    </div>
+
+    @if (cargandoProductos()) {
+      <div class="productos-grid">
+        @for (i of [1,2,3,4,5,6,7,8,9,10,11,12]; track i) {
+          <div class="card-skeleton-shell">
+            <p-skeleton height="200px" />
+            <div class="p-3 flex flex-column gap-3">
+              <p-skeleton height="1rem" />
+              <p-skeleton height="1rem" width="70%" />
+              <p-skeleton height="1.5rem" width="50%" />
+            </div>
+          </div>
+        }
+      </div>
+
+    } @else if (productos().length === 0) {
+      <div class="estado-vacio flex flex-column align-items-center text-center gap-3">
+        <i class="pi pi-search estado-vacio-icon" aria-hidden="true"></i>
+        <h2>Sin resultados</h2>
+        <p>{{ mensajeVacio() }}</p>
+        <p-button label="Limpiar filtros" [rounded]="true" (onClick)="limpiarFiltros()" />
+      </div>
+
+    } @else {
+      <div class="productos-grid">
+        @for (producto of productos(); track producto.id) {
+          <app-producto-card
+            [producto]="producto"
+            [imageBase]="imageBase"
+            [whatsappUrl]="whatsappProductoUrl(producto)"
+            [showTaxonomy]="true"
+          />
+        }
+      </div>
+
+      @if (totalPaginas() > 1) {
+        <p-paginator
+          [rows]="itemsPorPagina()"
+          [totalRecords]="total()"
+          [first]="(paginaActual() - 1) * itemsPorPagina()"
+          (onPageChange)="irAPagina(($event.page ?? 0) + 1)"
+          styleClass="mt-6"
+        />
+      }
+    }
+  </section>
+
+</section>

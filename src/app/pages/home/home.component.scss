@@ -1,12 +1,13 @@
-// .banner-section {
-//   padding-block: 1.5rem;
-// }
-
 .banner-skeleton {
   width: 100%;
-  aspect-ratio: 2100 / 600;
+  // aspect-ratio — PrimeFlex no lo cubre
+  aspect-ratio: 1920 / 600;
   border-radius: 12px;
   overflow: hidden;
+
+  @media (max-width: 767px) {
+    aspect-ratio: 3 / 2;
+  }
 }
 
 .banner-slide {
@@ -17,11 +18,13 @@
 
 .banner-img {
   width: 100%;
-  aspect-ratio: 2100 / 600;
+  // aspect-ratio y object-fit — PrimeFlex no los cubre
+  aspect-ratio: 1920 / 600;
   object-fit: cover;
   display: block;
 
   @media (max-width: 767px) {
+    aspect-ratio: 3 / 2;
     border-radius: 0;
   }
 }
@@ -29,20 +32,13 @@
 // ── Trust signals ─────────────────────────────────────────────────────────────
 
 .trust-section {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0;
-  background: #03045e;
+  background: var(--color-secondary);
   padding: 0.75rem 1rem;
   border-radius: 10px;
   margin-block: 1rem;
 }
 
 .trust-item {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
   padding: 0.6rem 1.5rem;
   color: #fff;
   font-size: 0.85rem;
@@ -53,6 +49,7 @@
   }
 
   @media (max-width: 767px) {
+    // flex-basis: 50% — no existe clase PrimeFlex de flex-basis directo
     flex-basis: 50%;
     justify-content: center;
     border-right: none !important;
@@ -65,7 +62,7 @@
 
 .trust-icon {
   font-size: 1.2rem;
-  color: #f97316;
+  color: var(--color-primary);
   flex-shrink: 0;
 }
 
@@ -78,79 +75,235 @@
   }
 }
 
-// ── Productos destacados ──────────────────────────────────────────────────────
+// ── Secciones ─────────────────────────────────────────────────────────────────
 
 .destacados-section,
-.ofertas-section {
-  padding-block: 1rem;
+.categorias-section,
+.marcas-section {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--p-surface-200);
 }
-
-.section-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-inline: 1rem;
-  margin-block: 1rem;
-}
-
 
 .section-title {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
   font-size: 1.25rem;
   font-weight: 600;
-  margin: 1rem;
+  margin: 0 1rem 1rem;
   color: var(--p-text-color);
+
+  &::before {
+    content: '';
+    width: 4px;
+    // height en em para escalar con el texto
+    height: 1.2em;
+    background: var(--color-primary);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
 }
 
 .section-header .section-title {
   margin: 0;
 }
 
-.section-title-badge {
-  display: inline-flex;
+// ── Banner de Promociones ──────────────────────────────────────────────────────
+
+.promo-banner-inner {
+  position: relative;
+  display: flex;
   align-items: center;
-  justify-content: center;
-  width: 1.6rem;
-  height: 1.6rem;
-  border-radius: 6px;
-  background: var(--p-primary-color);
-  color: #fff;
-  font-size: 0.85rem;
-  font-weight: 800;
-  flex-shrink: 0;
+  justify-content: space-between;
+  // background usa variable para compatibilidad con futuro modo oscuro
+  background: var(--p-surface-0);
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 1.5rem 2rem;
+  min-height: 100px;
+  text-decoration: none;
+  cursor: pointer;
 }
 
-.productos-skeleton-row {
+.promo-content {
+  position: relative;
+  z-index: 2;
   display: flex;
-  gap: 1rem;
+  flex-direction: column;
+  gap: 0.25rem;
+}
 
-  .producto-card-skeleton {
-    flex: 1;
-    min-width: 0;
+.promo-badge {
+  display: inline-block;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.6rem;
+  border-radius: 4px;
+  width: fit-content;
+}
+
+.promo-heading {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-secondary);
+  margin: 0;
+  line-height: 1;
+}
+
+.promo-cta {
+  position: relative;
+  z-index: 2;
+  background: var(--color-secondary);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.7rem 1.5rem;
+  border-radius: 50px;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+  transition: opacity 0.2s;
+
+  .promo-banner-inner:hover & {
+    opacity: 0.85;
   }
 }
 
-// ── Categorías ────────────────────────────────────────────────────────────────
-
-.categorias-section {
-  padding-block: 1rem;
+// Decorative shapes
+.pd {
+  position: absolute;
+  background: var(--color-primary);
+  pointer-events: none;
 }
 
-.categoria-carousel-card {
+.pd-1,
+.pd-3 {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  top: -60px;
+}
+
+.pd-1 { left: 20%; }
+.pd-3 { left: 50%; }
+
+.pd-2,
+.pd-4 {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  clip-path: polygon(0% 0%, 100% 0%, 100% 33%, 50% 50%, 100% 67%, 100% 100%, 0% 100%);
+}
+
+.pd-2 { left: calc(20% + 88px); }
+.pd-4 { left: calc(50% + 88px); }
+
+.pd-5 {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  top: 50%;
+  right: 18%;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 767px) {
+  .promo-banner-inner {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .promo-heading {
+    font-size: 1.5rem;
+  }
+
+  .pd-1,
+  .pd-3 {
+    width: 80px;
+    height: 80px;
+    top: -40px;
+  }
+
+  .pd-2,
+  .pd-4,
+  .pd-5 {
+    display: none;
+  }
+}
+
+// ── Scroll horizontal nativo ───────────────────────────────────────────────────
+
+.h-scroll-wrapper {
+  position: relative;
+}
+
+.h-scroll-btn {
+  // position: absolute — PrimeFlex no cubre posicionamiento absoluto sobre scroll container
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+
+  @media (max-width: 767px) { display: none; }
+}
+
+.h-scroll-btn--prev { left: 0.25rem; }
+.h-scroll-btn--next { right: 0.25rem; }
+
+.h-scroll {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 0.25rem;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.h-scroll-item {
+  flex: 0 0 20%;
+  min-width: 0;
+  scroll-snap-align: start;
+  // padding reemplaza el margin que tenía el card internamente
+  padding: 0 0.5rem;
+
+  @media (max-width: 1199px) { flex-basis: 25%; }
+  @media (max-width: 991px)  { flex-basis: 33.33%; }
+  @media (max-width: 767px)  { flex-basis: 48%; }
+}
+
+.banner-scroll-item {
+  flex: 0 0 100%;
+}
+
+// ── Skeleton rows ─────────────────────────────────────────────────────────────
+
+.productos-skeleton-row {
+  padding-inline: 1rem;
+}
+
+.producto-card-skeleton {
+  min-width: 0;
+}
+
+.marca-card-skeleton {
+  min-width: 0;
+}
+
+// ── Categorías y Marcas — tarjetas unificadas ──────────────────────────────────
+
+.browse-card {
   margin: 0 0.5rem;
   height: 160px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
   padding: 1rem 0.75rem;
   border: 1px solid var(--p-surface-200);
   border-radius: 10px;
   background: var(--p-surface-0);
   cursor: pointer;
+  text-decoration: none;
+  color: inherit;
   transition: box-shadow 0.2s, border-color 0.2s;
 
   &:hover {
@@ -159,21 +312,7 @@
   }
 }
 
-.cat-inicial {
-  width: 60px;
-  height: 60px;
-  border-radius: 8px;
-  background: var(--p-surface-100);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--p-text-muted-color);
-  text-transform: uppercase;
-}
-
-.cat-carousel-nombre {
+.browse-card-nombre {
   margin: 0;
   width: 100%;
   font-size: 0.78rem;
@@ -186,172 +325,16 @@
   -webkit-box-orient: vertical;
 }
 
-// Card
-.producto-card {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  margin: 0 0.5rem;
-  border: 1px solid var(--p-surface-200);
-  border-radius: 10px;
-  overflow: hidden;
-  background: var(--p-surface-0);
-  transition: box-shadow 0.2s;
-
-  &:hover {
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-  }
-}
-
-.card-img-wrapper {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: var(--p-surface-100);
-}
-
-.card-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.3s;
-
-  .producto-card:hover & {
-    transform: scale(1.04);
-  }
-}
-
-.card-img-placeholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--p-text-muted-color);
-  font-size: 2rem;
-}
-
-.card-badge-descuento {
-  position: absolute;
-  top: 0.5rem;
-  left: 0.5rem;
-  background: var(--p-primary-color);
+.cat-inicial {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  // color fijo blanco porque el background siempre es un color de la paleta de marca
   color: #fff;
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 0.15rem 0.45rem;
-  border-radius: 4px;
-  letter-spacing: 0.02em;
-}
-
-.card-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 0.75rem;
-}
-
-.card-nombre {
-  margin: 0 0 0.6rem;
-  font-size: 0.85rem;
-  line-height: 1.35;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  color: var(--p-text-color);
-  min-height: 2.3em;
-}
-
-.card-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.card-precios {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-}
-
-.card-acciones {
-  display: flex;
+  text-transform: uppercase;
   flex-shrink: 0;
-
-  @media (max-width: 767px) {
-    display: none;
-  }
-}
-
-.btn-whatsapp-link {
-  display: inline-flex;
-  text-decoration: none;
-}
-
-.btn-whatsapp {
-  --p-button-primary-background: #25D366;
-  --p-button-primary-hover-background: #1da851;
-  --p-button-primary-active-background: #1da851;
-  --p-button-primary-border-color: #25D366;
-  --p-button-primary-hover-border-color: #1da851;
-  --p-button-primary-active-border-color: #1da851;
-}
-
-.card-precio-tachado {
-  font-size: 0.75rem;
-  color: var(--p-text-muted-color);
-  text-decoration: line-through;
-}
-
-.card-precio-final {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--p-text-color);
-}
-
-// ── Marcas ────────────────────────────────────────────────────────────────────
-
-.marcas-section {
-  padding-block: 1rem;
-}
-
-.marcas-skeleton-row {
-  display: flex;
-  gap: 1rem;
-
-  .marca-card-skeleton {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-  }
-}
-
-.marca-card {
-  margin: 0 0.5rem;
-  height: 160px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 1rem 0.75rem;
-  border: 1px solid var(--p-surface-200);
-  border-radius: 10px;
-  background: var(--p-surface-0);
-  cursor: pointer;
-  transition: box-shadow 0.2s, border-color 0.2s;
-
-  &:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    border-color: var(--p-primary-300);
-  }
 }
 
 .marca-img-wrapper {
@@ -365,6 +348,7 @@
 .marca-img {
   width: 100%;
   height: 100%;
+  // object-fit — PrimeFlex no lo cubre
   object-fit: contain;
 }
 
@@ -373,24 +357,34 @@
   height: 60px;
   border-radius: 8px;
   background: var(--p-surface-100);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--p-text-muted-color);
   text-transform: uppercase;
 }
 
-.marca-nombre {
-  margin: 0;
-  width: 100%;
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--p-text-muted-color);
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+// ── Carousel dots ─────────────────────────────────────────────────────────────
 
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--p-surface-300);
+  border: 1.5px solid transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.25s ease, width 0.25s ease, border-radius 0.25s ease, transform 0.2s ease;
+  flex-shrink: 0;
+
+  &:hover:not(.active) {
+    background: var(--p-surface-400);
+    transform: scale(1.25);
+  }
+
+  &.active {
+    background: var(--color-primary);
+    width: 24px;
+    border-radius: 4px;
+    transform: none;
+  }
+}

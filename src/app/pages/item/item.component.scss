@@ -1,0 +1,403 @@
+:host {
+  display: block;
+}
+
+// bottom padding uses 3rem/4rem — exceeds PrimeFlex spacing scale
+.item-page {
+  padding: 1.5rem 1rem 3rem;
+
+  @media (min-width: 992px) {
+    padding: 2rem 1rem 4rem;
+  }
+}
+
+// max-width: 1200px — no PrimeFlex container utility at this breakpoint
+.item-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+// ── BREADCRUMB ───────────────────────────────────────────────────────────────
+
+// flex/wrap/gap/font-size moved to HTML as PrimeFlex classes
+.breadcrumbs {
+  color: #64748b;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.15s;
+
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+}
+
+// ── SKELETON ─────────────────────────────────────────────────────────────────
+
+// grid-template-columns with minmax() — PrimeFlex 12-col grid cannot replicate this
+.item-hero-skeleton {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+  gap: 1.5rem;
+
+  @media (max-width: 991px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gallery-skeleton {
+  height: 440px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+// ── MAIN HERO GRID ───────────────────────────────────────────────────────────
+
+// grid-template-columns with minmax() — PrimeFlex 12-col grid cannot replicate this
+.item-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+  gap: 2rem;
+  align-items: start;
+
+  @media (max-width: 991px) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+// ── GALERÍA ───────────────────────────────────────────────────────────────────
+
+// padding moved to HTML as p-3; background/border/shadow stay here
+.gallery-panel {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+}
+
+// DOM order: [thumbs-col, gallery-main]
+// flex + gap-3 moved to HTML
+// flex-direction: column-reverse — no PrimeFlex equivalent
+// desktop overrides to row via media query
+.gallery-inner {
+  flex-direction: column-reverse;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+  }
+}
+
+// flex + flex-shrink-0 moved to HTML
+// overflow + hidden scrollbar — no PrimeFlex equivalent
+.thumbs-col {
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    // flex-direction: row is the default; override to column on desktop
+    flex-direction: column;
+    overflow-x: unset;
+    overflow-y: auto;
+    width: 76px;        // fixed px width — no PrimeFlex equivalent
+    max-height: 440px;  // max-height — no PrimeFlex equivalent
+  }
+}
+
+// flex-shrink-0 moved to HTML
+// width/height/object-fit/border/transition stay here
+.thumb-btn {
+  width: 70px;          // fixed px — no PrimeFlex equivalent
+  height: 70px;
+  padding: 4px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; // object-fit — no PrimeFlex equivalent
+    display: block;
+  }
+
+  &:hover:not(.is-active) {
+    border-color: #94a3b8;
+  }
+
+  &.is-active {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+  }
+}
+
+// flex/align/justify moved to HTML; position/min-height/overflow stay here
+.gallery-main {
+  position: relative;  // needed for absolute discount badge
+  flex: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f8fafc;
+  min-height: 300px;   // min-height — no PrimeFlex equivalent
+
+  @media (min-width: 768px) {
+    min-height: 420px;
+  }
+}
+
+.gallery-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; // object-fit — no PrimeFlex equivalent
+  display: block;
+}
+
+// w-full moved to HTML; min-height/color/font-size stay here
+.gallery-placeholder {
+  min-height: 300px;  // min-height — no PrimeFlex equivalent
+  color: #cbd5e1;
+  font-size: 4rem;
+}
+
+// absolute position for p-tag overlaid on image — no PrimeFlex equivalent
+:host ::ng-deep .discount-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+}
+
+// ── INFO PANEL ───────────────────────────────────────────────────────────────
+
+.product-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.5vw, 1.9rem); // clamp() — no PrimeFlex equivalent
+  font-weight: 700;
+  line-height: 1.25;
+  color: #0f172a;
+}
+
+// flex/align/gap/font-size moved to HTML; color stays here
+.meta-item {
+  color: #334155;
+}
+
+.meta-link {
+  color: #334155;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-primary);
+  }
+}
+
+// ── PRECIO ────────────────────────────────────────────────────────────────────
+
+// flex/flex-column moved to HTML
+.price-block {
+  gap: 0.1rem; // 0.1rem too small for PrimeFlex scale (gap-1 = 0.25rem)
+}
+
+.price-old {
+  font-size: 1.15rem;
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.price-final {
+  font-size: clamp(1.8rem, 3vw, 2.4rem); // clamp() — no PrimeFlex equivalent
+  font-weight: 800;
+  color: #16a34a;
+  line-height: 1;
+}
+
+.price-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+// flex-shrink-0 moved to HTML; max-width/max-height/object-fit stay here
+.brand-logo {
+  max-width: 80px;   // max-width with specific px — no PrimeFlex equivalent
+  max-height: 48px;
+  object-fit: contain;
+}
+
+.brand-text-link {
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+  font-size: 1rem;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// ── DESCRIPCIÓN ───────────────────────────────────────────────────────────────
+
+.descripcion-cuerpo {
+  position: relative;
+
+  &.clamped {
+    // 10 líneas × 0.95rem × line-height 1.8 ≈ 17rem
+    max-height: 17rem;
+    overflow: hidden;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3.5rem;
+      // fade al color de fondo del content-card
+      background: linear-gradient(to bottom, transparent, #fff);
+      pointer-events: none;
+    }
+  }
+}
+
+.description-text {
+  margin: 0;
+  color: #334155;
+  font-size: 0.95rem;
+  line-height: 1.8;
+
+  + .description-text {
+    margin-top: 0.75rem;
+  }
+}
+
+// ── WHATSAPP CTA ─────────────────────────────────────────────────────────────
+
+// flex/flex-column/gap-1/py-4/px-5 moved to HTML
+// gradient background, border-radius, shadow, transition stay here
+.whatsapp-cta {
+  border-radius: 14px;
+  background: linear-gradient(135deg, #25d366, #1da851); // gradient — no PrimeFlex equivalent
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.22);
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(37, 211, 102, 0.3);
+  }
+
+  &.is-disabled {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+}
+
+// flex/align/gap moved to HTML
+.cta-main {
+  font-size: 1rem;
+  font-weight: 800; // font-weight 800 — PrimeFlex only has font-bold (700)
+
+  .pi {
+    font-size: 1.25rem;
+  }
+}
+
+.cta-sub {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+// ── SECCIÓN INFERIOR ─────────────────────────────────────────────────────────
+
+// grid-template-columns with minmax() — PrimeFlex 12-col grid cannot replicate this
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  gap: 1.25rem;
+
+  @media (max-width: 991px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// padding moved to HTML as p-6; background/border/shadow stay here
+.content-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.highlight-card {
+  background: #fafafa;
+}
+
+.section-heading {
+  h2 {
+    margin: 0.3rem 0 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+}
+
+.section-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+// m-0 and pl-5 moved to HTML; color and li rules stay here
+.highlights-list {
+  color: #334155;
+
+  li {
+    line-height: 1.75;
+
+    + li {
+      margin-top: 0.5rem;
+    }
+  }
+}
+
+// ── ESTADO VACÍO ─────────────────────────────────────────────────────────────
+
+// flex/flex-column/align-start/gap-3/p-8 moved to HTML
+// background/border/border-radius stay here
+.estado-vacio {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+
+  h1,
+  p {
+    margin: 0;
+  }
+
+  p {
+    color: #64748b;
+    line-height: 1.7;
+  }
+}
+
+.volver-link {
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

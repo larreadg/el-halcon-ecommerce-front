@@ -1,9 +1,8 @@
-import { Component, inject, signal, computed, OnInit } from '@angular/core';
-import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
-import { RouterLink } from '@angular/router';
-import { CarouselModule } from 'primeng/carousel';
+import { Component, inject, signal, computed, OnInit, WritableSignal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { SkeletonModule } from 'primeng/skeleton';
 import { ButtonModule } from 'primeng/button';
+import { InputTextModule } from 'primeng/inputtext';
 import { BannersService } from '../../core/services/banners.service';
 import { ProductosService } from '../../core/services/productos.service';
 import { MarcasService } from '../../core/services/marcas.service';
@@ -14,14 +13,16 @@ import { Producto } from '../../core/models/producto.model';
 import { Marca } from '../../core/models/marca.model';
 import { Categoria } from '../../core/models/categoria.model';
 import { ParametrosMap } from '../../core/models/parametro.model';
+import { ProductoCardComponent } from '../../shared/producto-card/producto-card.component';
 
 @Component({
   selector: 'app-home',
-  imports: [CarouselModule, SkeletonModule, ButtonModule, DecimalPipe, NgTemplateOutlet, RouterLink],
+  imports: [SkeletonModule, ButtonModule, InputTextModule, RouterLink, ProductoCardComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
 export class HomeComponent implements OnInit {
+  private readonly router             = inject(Router);
   private readonly bannersService     = inject(BannersService);
   private readonly productosService   = inject(ProductosService);
   private readonly marcasService      = inject(MarcasService);
@@ -34,9 +35,6 @@ export class HomeComponent implements OnInit {
   destacados          = signal<Producto[]>([]);
   cargandoDestacados  = signal(true);
 
-  ofertas          = signal<Producto[]>([]);
-  cargandoOfertas  = signal(true);
-
   marcas          = signal<Marca[]>([]);
   cargandoMarcas  = signal(true);
 
@@ -44,24 +42,71 @@ export class HomeComponent implements OnInit {
   cargandoCategorias  = signal(true);
 
   parametros = signal<ParametrosMap>({});
+  busquedaHome = signal('');
 
   categoriasPadre = computed(() => this.categorias().filter(c => c.padre_id === null));
 
-  destacadosTagId = computed(() => {
-    for (const producto of this.destacados()) {
-      const tag = producto.etiquetas.find(e => e.nombre.toLowerCase() === 'destacados');
-      if (tag) return tag.id;
-    }
-    return null;
-  });
-
   readonly imageBase = this.bannersService.imageBase;
+
+  private readonly catPalette = [
+    '#f97316', '#03045e', '#0077b6', '#48cae4',
+    '#52b788', '#e76f51', '#264653', '#e9c46a',
+  ];
+
+  catColor(index: number): string {
+    return this.catPalette[index % this.catPalette.length];
+  }
 
   whatsappProductoUrl(producto: Producto): string {
     const num = this.parametros()['whatsapp'];
     if (!num) return '#';
     const texto = encodeURIComponent(`Hola! Me interesa el producto: ${producto.nombre}`);
     return `https://wa.me/${num}?text=${texto}`;
+  }
+
+  // ── Indicators — dots por página ─────────────────────────────────────────────
+  bannerIdx   = signal(0);
+  destIdx     = signal(0);
+  catIdx      = signal(0);
+  marcasIdx   = signal(0);
+
+  private itemsPerPage(): number {
+    const w = typeof window !== 'undefined' ? window.innerWidth : 1200;
+    if (w >= 1200) return 5;
+    if (w >= 992)  return 4;
+    if (w >= 768)  return 3;
+    return 2;
+  }
+
+  // Math.round (no Math.ceil): la última "página" parcial no genera scroll extra,
+  // por lo que el índice máximo alcanzable es Math.round(total/perPage), no Math.ceil.
+  destPageCount   = computed(() => Math.max(1, Math.round(this.destacados().length       / this.itemsPerPage())));
+  catPageCount    = computed(() => Math.max(1, Math.round(this.categoriasPadre().length  / this.itemsPerPage())));
+  marcasPageCount = computed(() => Math.max(1, Math.round(this.marcas().length           / this.itemsPerPage())));
+
+  range(n: number): number[] {
+    return Array.from({ length: n }, (_, i) => i);
+  }
+
+  onBannerScroll(el: HTMLElement): void {
+    const w = el.clientWidth;
+    if (w > 0) this.bannerIdx.set(Math.round(el.scrollLeft / w));
+  }
+
+  onRowScroll(el: HTMLElement, idx: WritableSignal<number>, pageCount: number): void {
+    const w = el.clientWidth;
+    if (w <= 0) return;
+    // Cuando el usuario llega al final del scroll, forzar el último dot aunque
+    // scrollLeft no alcance exactamente (pageCount-1)*cW por el ancho fraccionario de items
+    if (el.scrollLeft + w >= el.scrollWidth - 2) {
+      idx.set(pageCount - 1);
+    } else {
+      idx.set(Math.round(el.scrollLeft / w));
+    }
+  }
+
+  jumpToPage(el: HTMLElement, page: number): void {
+    el.scrollTo({ left: page * el.clientWidth, behavior: 'smooth' });
   }
 
   readonly trustSignals = [
@@ -71,18 +116,24 @@ export class HomeComponent implements OnInit {
     { icon: 'pi pi-star',       label: 'Más de 10 años en el rubro' },
   ];
 
-  readonly categoriaColors = [
-    '#f97316', '#03045e', '#0077b6', '#00b4d8',
-    '#ef476f', '#06d6a0', '#7209b7', '#023e8a',
-  ];
+  scrollRow(el: HTMLElement, dir: 1 | -1): void {
+    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: 'smooth' });
+  }
 
-  readonly carouselResponsiveOptions = [
-    { breakpoint: '1199px', numVisible: 4, numScroll: 1 },
-    { breakpoint: '991px',  numVisible: 3, numScroll: 1 },
-    { breakpoint: '767px',  numVisible: 2, numScroll: 1 },
-  ];
+  actualizarBusquedaHome(event: Event): void {
+    const target = event.target as HTMLInputElement | null;
+    this.busquedaHome.set(target?.value ?? '');
+  }
 
-  readonly marcasResponsiveOptions = this.carouselResponsiveOptions;
+  buscarProductos(): void {
+    const nombre = this.busquedaHome().trim();
+
+    void this.router.navigate(['/buscar/productos'], {
+      queryParams: {
+        q: nombre || null
+      }
+    });
+  }
 
   ngOnInit(): void {
     this.bannersService.getAll().subscribe({
@@ -93,11 +144,6 @@ export class HomeComponent implements OnInit {
     this.productosService.getDestacados().subscribe({
       next: data => { this.destacados.set(data); this.cargandoDestacados.set(false); },
       error: ()   => this.cargandoDestacados.set(false)
-    });
-
-    this.productosService.getOfertas().subscribe({
-      next: data => { this.ofertas.set(data); this.cargandoOfertas.set(false); },
-      error: ()   => this.cargandoOfertas.set(false)
     });
 
     this.marcasService.getAll().subscribe({

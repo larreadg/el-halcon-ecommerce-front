@@ -31,11 +31,15 @@
         type="text"
         placeholder="Buscar productos..."
         class="search-input flex-1"
+        [value]="busqueda()"
+        (input)="actualizarBusqueda($event)"
+        (keydown.enter)="buscarProductos()"
       />
       <p-button
         icon="pi pi-search"
         [rounded]="true"
         aria-label="Buscar"
+        (onClick)="buscarProductos()"
       />
     </div>
 
@@ -54,8 +58,11 @@
     <input
       type="text"
       placeholder="Buscar productos..."
+      [value]="busqueda()"
+      (input)="actualizarBusqueda($event)"
+      (keydown.enter)="buscarProductos()"
     />
-    <p-button icon="pi pi-search" [rounded]="true" aria-label="Buscar" />
+    <p-button icon="pi pi-search" [rounded]="true" aria-label="Buscar" (onClick)="buscarProductos()" />
   </div>
 
   <!-- Categorías -->
@@ -75,10 +82,14 @@
         }
 
         @for (cat of grupo.hijos; track cat.id) {
-          <button class="categoria-item flex align-items-center gap-2 w-full border-none bg-transparent cursor-pointer px-2 py-2 border-round text-color">
+          <a
+            [routerLink]="['/buscar/categorias', cat.id]"
+            class="categoria-item flex align-items-center gap-2 w-full border-none bg-transparent cursor-pointer px-2 py-2 border-round text-color"
+            (click)="cerrarDrawer()"
+          >
             <i class="pi pi-tag text-primary text-sm"></i>
             <span>{{ cat.nombre }}</span>
-          </button>
+          </a>
         }
 
       }

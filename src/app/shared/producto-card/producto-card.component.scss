@@ -1,0 +1,129 @@
+.producto-card {
+  height: 100%;
+  border: 1px solid var(--p-surface-200);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--p-surface-0);
+  transition: box-shadow 0.2s;
+
+  &:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-img-wrapper {
+  position: relative;
+  // aspect-ratio — PrimeFlex no lo cubre
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--p-surface-100);
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  // object-fit — PrimeFlex no lo cubre
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s;
+
+  .producto-card:hover & {
+    transform: scale(1.04);
+  }
+}
+
+.card-img-placeholder {
+  color: var(--p-text-muted-color);
+  font-size: 2rem;
+}
+
+:host ::ng-deep .card-badge-pos {
+  // position: absolute — ubica el p-tag sobre la imagen (override flujo normal)
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  font-size: 0.72rem !important;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.card-nombre {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.4;
+  // -webkit-line-clamp — no hay equivalente en PrimeFlex
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--p-text-color);
+  // min-height fija 3 líneas para que cards sin texto largo no colapsen
+  min-height: calc(1.4em * 3);
+}
+
+.card-categoria {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  text-decoration: none;
+  // -webkit-line-clamp — no hay equivalente en PrimeFlex
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.card-marca {
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: var(--p-text-muted-color);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  // -webkit-line-clamp — no hay equivalente en PrimeFlex
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s;
+
+  &:hover {
+    color: var(--p-text-color);
+  }
+}
+
+.card-precio-tachado {
+  font-size: 0.75rem;
+  color: var(--p-text-muted-color);
+  text-decoration: line-through;
+  // evita que "Gs. 33.500" se parta en dos líneas
+  white-space: nowrap;
+}
+
+.card-precio-final {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--p-text-color);
+  white-space: nowrap;
+}
+
+// ::ng-deep — .btn-whatsapp está en el host <p-button>, fuera del scope de Angular
+:host ::ng-deep .btn-whatsapp {
+  --p-button-primary-background: #25D366;
+  --p-button-primary-hover-background: #1da851;
+  --p-button-primary-active-background: #1da851;
+  --p-button-primary-border-color: #25D366;
+  --p-button-primary-hover-border-color: #1da851;
+  --p-button-primary-active-border-color: #1da851;
+}

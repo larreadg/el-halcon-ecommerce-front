@@ -1,5 +1,5 @@
 import { Component, inject, signal, computed, OnInit } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { DrawerModule } from 'primeng/drawer';
@@ -19,11 +19,13 @@ interface GrupoCategoria {
   styleUrl: './navbar.component.scss'
 })
 export class NavbarComponent implements OnInit {
+  private readonly router = inject(Router);
   private readonly categoriasService = inject(CategoriasService);
 
   drawerVisible = signal(false);
   categorias = signal<Categoria[]>([]);
   cargando = signal(true);
+  busqueda = signal('');
 
   grupos = computed<GrupoCategoria[]>(() => {
     const cats = this.categorias();
@@ -52,5 +54,25 @@ export class NavbarComponent implements OnInit {
 
   abrirDrawer(): void {
     this.drawerVisible.set(true);
+  }
+
+  cerrarDrawer(): void {
+    this.drawerVisible.set(false);
+  }
+
+  actualizarBusqueda(event: Event): void {
+    const target = event.target as HTMLInputElement | null;
+    this.busqueda.set(target?.value ?? '');
+  }
+
+  buscarProductos(): void {
+    const nombre = this.busqueda().trim();
+
+    this.cerrarDrawer();
+    void this.router.navigate(['/buscar/productos'], {
+      queryParams: {
+        q: nombre || null
+      }
+    });
   }
 }
