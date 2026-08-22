@@ -12,10 +12,11 @@ import { Producto } from '../../core/models/producto.model';
   styleUrl: './producto-card.component.scss',
 })
 export class ProductoCardComponent {
-  producto    = input.required<Producto>();
-  imageBase   = input.required<string>();
-  whatsappUrl = input<string>('#');
-  showTaxonomy = input<boolean>(false);
+  producto       = input.required<Producto>();
+  imageBase      = input.required<string>();
+  whatsappUrl    = input<string>('#');
+  showTaxonomy   = input<boolean>(false);
+  mostrarPrecios = input<boolean>(true);
 
   openWhatsapp(): void {
     const url = this.whatsappUrl();

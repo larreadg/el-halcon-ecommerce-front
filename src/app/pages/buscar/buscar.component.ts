@@ -69,6 +69,9 @@ export class BuscarComponent implements OnInit {
   readonly marcasContexto = signal<FilterOption[]>([]);
   readonly tiposContexto = signal<FilterOption[]>([]);
 
+  // Se ocultan los precios solo si el parámetro es exactamente "NO".
+  readonly mostrarPrecios = computed(() => (this.parametros()['mostrar_precios'] ?? 'SI').toUpperCase() !== 'NO');
+
   readonly marcaActual = computed(() => {
     const id = this.contextId();
     if (!id) return null;

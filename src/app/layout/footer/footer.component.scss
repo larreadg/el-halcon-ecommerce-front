@@ -82,6 +82,78 @@
   color: #fff;
 }
 
+.footer-credit {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.02em;
+}
+
+.footer-credit-link {
+  color: rgba(255, 255, 255, 0.45);
+  text-decoration: none;
+  transition: color 0.2s;
+
+  &:hover {
+    color: var(--color-primary);
+  }
+}
+
+// ── Nav FAB (mobile only) ─────────────────────────────────────────────────────
+
+// position: fixed — PrimeFlex no cubre posicionamiento fixed
+.nav-fab {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  z-index: 1000;
+  display: flex;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+// flex-direction: column — para icono arriba y label abajo
+.nav-fab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--p-text-muted-color);
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  transition: color 0.2s, background 0.15s;
+
+  i {
+    font-size: 1.2rem;
+    transition: color 0.2s;
+  }
+
+  &:first-child {
+    border-right: 1px solid var(--p-surface-200);
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: var(--p-surface-50);
+    color: var(--color-primary);
+    outline: none;
+  }
+
+  &:active {
+    background: var(--p-surface-100);
+  }
+}
+
 // ── WhatsApp FAB ──────────────────────────────────────────────────────────────
 
 .whatsapp-fab {

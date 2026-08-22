@@ -13,12 +13,17 @@
           <i class="pi pi-image" aria-hidden="true"></i>
         </div>
       }
-      @if (producto().descuento > 0) {
+      @if (mostrarPrecios() && producto().descuento > 0) {
         <p-tag
           [value]="'-' + producto().descuento + '%'"
           severity="danger"
           styleClass="card-badge-pos"
         />
+      }
+      @if (producto().etiquetas.length > 0) {
+        <span class="card-etiqueta" [title]="producto().etiquetas[0].nombre">
+          {{ producto().etiquetas[0].nombre }}
+        </span>
       }
     </div>
   </a>
@@ -38,17 +43,40 @@
       }
     </div>
 
-    <div class="flex align-items-center justify-content-between gap-2 mt-2">
-      <div class="flex flex-column">
-        <span class="card-precio-tachado" [style.visibility]="producto().descuento > 0 ? 'visible' : 'hidden'">
-          Gs. {{ producto().precio | number:'1.0-0' }}
-        </span>
-        <span class="card-precio-final">Gs. {{ producto().precio_final | number:'1.0-0' }}</span>
-      </div>
-      <div class="flex flex-shrink-0">
+    <!-- Desktop (md+): precio + botón icono en la misma fila -->
+    <div class="hidden md:flex align-items-center justify-content-between gap-2 mt-2">
+      @if (mostrarPrecios()) {
+        <div class="flex flex-column">
+          <span class="card-precio-tachado" [style.visibility]="producto().descuento > 0 ? 'visible' : 'hidden'">
+            Gs. {{ producto().precio | number:'1.0-0' }}
+          </span>
+          <span class="card-precio-final">Gs. {{ producto().precio_final | number:'1.0-0' }}</span>
+        </div>
+      }
+      <p-button
+        class="btn-whatsapp"
+        icon="pi pi-whatsapp"
+        size="small"
+        aria-label="Consultar por WhatsApp"
+        (onClick)="openWhatsapp()"
+      />
+    </div>
+
+    <!-- Mobile (<md): precio en su línea, botón con label debajo a la derecha -->
+    <div class="flex md:hidden flex-column gap-2 mt-2">
+      @if (mostrarPrecios()) {
+        <div class="flex flex-column">
+          <span class="card-precio-tachado" [style.visibility]="producto().descuento > 0 ? 'visible' : 'hidden'">
+            Gs. {{ producto().precio | number:'1.0-0' }}
+          </span>
+          <span class="card-precio-final">Gs. {{ producto().precio_final | number:'1.0-0' }}</span>
+        </div>
+      }
+      <div class="flex justify-content-end">
         <p-button
           class="btn-whatsapp"
           icon="pi pi-whatsapp"
+          label="Consultar"
           size="small"
           aria-label="Consultar por WhatsApp"
           (onClick)="openWhatsapp()"

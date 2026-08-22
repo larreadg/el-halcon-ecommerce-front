@@ -82,7 +82,7 @@
                 </div>
               }
 
-              @if (producto.descuento > 0) {
+              @if (mostrarPrecios() && producto.descuento > 0) {
                 <p-tag
                   [value]="'-' + producto.descuento + '%'"
                   severity="danger"
@@ -133,12 +133,14 @@
           </div>
 
           <div class="price-row flex align-items-end justify-content-between mt-4 gap-3">
-            <div class="price-block flex flex-column">
-              @if (producto.descuento > 0) {
-                <div class="price-old">Gs. {{ producto.precio | number:'1.0-0' }}</div>
-              }
-              <div class="price-final">Gs. {{ producto.precio_final | number:'1.0-0' }}</div>
-            </div>
+            @if (mostrarPrecios()) {
+              <div class="price-block flex flex-column">
+                @if (producto.descuento > 0) {
+                  <div class="price-old">Gs. {{ producto.precio | number:'1.0-0' }}</div>
+                }
+                <div class="price-final">Gs. {{ producto.precio_final | number:'1.0-0' }}</div>
+              </div>
+            }
 
             @if (producto.marca_imagen) {
               <img
@@ -153,7 +155,9 @@
             }
           </div>
 
-          <p class="price-note mt-1">Confirme la cotización al realizar la compra.</p>
+          @if (mostrarPrecios()) {
+            <p class="price-note mt-1">Confirme la cotización al realizar la compra.</p>
+          }
 
           <a
             [href]="whatsappUrl()"

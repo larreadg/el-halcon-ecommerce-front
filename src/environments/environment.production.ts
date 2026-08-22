@@ -1,5 +1,8 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://seguridad.personal.com.py/ehadm/api/public',
-  imageBase: 'https://seguridad.personal.com.py/ehadm/',
+  supabaseUrl: 'https://srtseyyaabqfuxlyehjx.supabase.co',
+  supabaseKey: 'sb_publishable_R_eEPe77uHkXlSK1qMd_6g_ZwxNiIPo',
+  // Las imágenes se guardan como URL pública completa de Supabase Storage,
+  // así que no hace falta prefijo. Se mantiene para no tocar los templates.
+  imageBase: '',
 };

@@ -90,6 +90,9 @@ export class ItemComponent {
     ];
   });
 
+  // Se ocultan los precios solo si el parámetro es exactamente "NO".
+  readonly mostrarPrecios = computed(() => (this.parametros()['mostrar_precios'] ?? 'SI').toUpperCase() !== 'NO');
+
   readonly whatsappDisponible = computed(() => Boolean(this.parametros()['whatsapp']));
 
   readonly whatsappUrl = computed(() => {

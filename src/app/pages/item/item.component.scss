@@ -140,17 +140,19 @@
   }
 }
 
-// flex/align/justify moved to HTML; position/min-height/overflow stay here
+// flex/align/justify moved to HTML; position/height/overflow stay here
 .gallery-main {
   position: relative;  // needed for absolute discount badge
   flex: 1;
+  min-width: 0;        // evita que el flex item se desborde a lo ancho
   border-radius: 12px;
   overflow: hidden;
   background: #f8fafc;
-  min-height: 300px;   // min-height — no PrimeFlex equivalent
+  // altura FIJA: la imagen (contain) queda contenida y no crece indefinidamente
+  height: 340px;       // fixed height — no PrimeFlex equivalent
 
   @media (min-width: 768px) {
-    min-height: 420px;
+    height: 460px;
   }
 }
 

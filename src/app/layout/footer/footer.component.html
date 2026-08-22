@@ -32,8 +32,24 @@
 
   <div class="footer-bottom">
     <span>© {{ currentYear }} El Halcón Ferretería. Todos los derechos reservados.</span>
+    <span class="footer-credit">
+      Desarrollado por
+      <a href="https://larreadg.dev" target="_blank" rel="noopener" class="footer-credit-link">larreadg.dev</a>
+    </span>
   </div>
 </footer>
+
+<!-- Botones flotantes de navegación — solo mobile -->
+<nav class="nav-fab lg:hidden" aria-label="Navegación rápida">
+  <a routerLink="/" class="nav-fab-btn" aria-label="Inicio">
+    <i class="pi pi-home" aria-hidden="true"></i>
+    <span>Inicio</span>
+  </a>
+  <button class="nav-fab-btn" (click)="irABuscar()" aria-label="Buscar productos">
+    <i class="pi pi-search" aria-hidden="true"></i>
+    <span>Buscar</span>
+  </button>
+</nav>
 
 <!-- Botón flotante de WhatsApp -->
 @if (parametros()['whatsapp']) {

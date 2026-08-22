@@ -44,6 +44,9 @@ export class HomeComponent implements OnInit {
   parametros = signal<ParametrosMap>({});
   busquedaHome = signal('');
 
+  // Se ocultan los precios solo si el parámetro es exactamente "NO".
+  mostrarPrecios = computed(() => (this.parametros()['mostrar_precios'] ?? 'SI').toUpperCase() !== 'NO');
+
   categoriasPadre = computed(() => this.categorias().filter(c => c.padre_id === null));
 
   readonly imageBase = this.bannersService.imageBase;
