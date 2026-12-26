@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Tipografía de marca: Google Sans variable, servida desde /public. */
+@font-face {
+  font-family: "Google Sans";
+  src: url("/GoogleSans-VariableFont_GRAD,opsz,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Google Sans";
+  src: url("/GoogleSans-Italic-VariableFont_GRAD,opsz,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Google Sans", system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  /* Tokens propios del catálogo (sin equivalente en shadcn). */
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
+  --color-oferta: var(--oferta);
+  --color-oferta-foreground: var(--oferta-foreground);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * Paleta El Halcón: naranja de marca (#f97316) y azul oscuro (#03045e).
+ * El naranja lleva texto azul y no blanco: blanco sobre naranja no llega a
+ * contraste AA, azul sobre naranja sí (~6:1).
+ */
+:root {
+  --background: #f4f6fb;
+  --foreground: #12163f;
+  --card: #ffffff;
+  --card-foreground: #12163f;
+  --popover: #ffffff;
+  --popover-foreground: #12163f;
+  --primary: #f97316;
+  --primary-foreground: #03045e;
+  --secondary: #e9ecf6;
+  --secondary-foreground: #03045e;
+  --muted: #eef0f7;
+  --muted-foreground: #555a79;
+  --accent: #fff1e6;
+  --accent-foreground: #7c2d12;
+  --destructive: #dc2626;
+  --border: #e1e4ef;
+  --input: #d3d8e8;
+  --ring: #f97316;
+  --radius: 0.75rem;
+
+  --brand: #03045e;
+  --brand-foreground: #ffffff;
+  --whatsapp: #25d366;
+  --whatsapp-foreground: #053d1d;
+  --oferta: #dc2626;
+  --oferta-foreground: #ffffff;
+
+  --navbar-height: 4rem;
+  /* Barra de navegación inferior en celulares (sin contar el área segura). */
+  --barra-inferior: 4rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    overflow-x: hidden;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/*
+ * Firma visual: la "cinta métrica". Marcas cada 0,5 rem y una más larga cada
+ * 2,5 rem. Se dibuja con gradientes porque Tailwind no tiene una utilidad
+ * para patrones repetidos.
+ */
+@utility cinta-metrica {
+  background-color: var(--primary);
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      var(--brand) 0 1px,
+      transparent 1px 2.5rem
+    ),
+    repeating-linear-gradient(
+      to right,
+      color-mix(in oklch, var(--brand) 70%, transparent) 0 1px,
+      transparent 1px 0.5rem
+    );
+  background-size:
+    100% 55%,
+    100% 30%;
+  background-position:
+    0 0,
+    0 0;
+  background-repeat: repeat-x;
+}
+
+/* Oculta la barra de scroll sin perder el desplazamiento. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* En la ficha de producto, su barra de acción reemplaza a la navegación inferior. */
+body:has([data-barra-producto]) [data-barra-inferior] {
+  display: none;
+}

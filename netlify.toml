@@ -1,0 +1,19 @@
+[build]
+  publish = "dist"
+  command = "npm run build"
+
+# Variables a configurar en Netlify (Site settings → Environment variables):
+#   VITE_EMPRESA_RUC  RUC real de El Halcón
+#   VITE_API_URL      https://<dominio-del-back>/api/v1
+#   VITE_ASSETS_URL   https://<dominio-del-back>
+#   VITE_SITE_URL     https://el-halcon.com.py
+# Además, el back tiene que permitir el dominio del sitio en CATALOGO_PUBLICO_ORIGENES.
+
+# La vista previa con Open Graph de productos (netlify/edge-functions/og-product.ts)
+# declara su propia ruta (/item/:codigo) y solo actúa con bots de redes y mensajería.
+
+# SPA: toda ruta que no sea un archivo sirve index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
