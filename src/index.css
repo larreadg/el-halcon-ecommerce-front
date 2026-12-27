@@ -2,21 +2,21 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* Tipografía de marca: Google Sans variable, servida desde /public. */
+/*
+ * Tipografía de marca: Google Sans variable (wght 400-700, opsz) recortada a
+ * caracteres latinos y con GRAD fijo en 0: 52 KB en lugar de los 4,8 MB del
+ * .ttf original. Sin cursiva, porque el sitio no la usa.
+ * Debe coincidir con la precarga de index.html (mismo archivo, mismo hash).
+ */
 @font-face {
   font-family: "Google Sans";
-  src: url("/GoogleSans-VariableFont_GRAD,opsz,wght.ttf") format("truetype");
-  font-weight: 100 900;
+  src: url("./assets/fuentes/google-sans-latin.woff2") format("woff2");
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
-}
-
-@font-face {
-  font-family: "Google Sans";
-  src: url("/GoogleSans-Italic-VariableFont_GRAD,opsz,wght.ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @custom-variant dark (&:is(.dark *));

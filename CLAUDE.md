@@ -61,7 +61,7 @@ Rutas: `/`, `/buscar/productos`, `/buscar/marcas/:id`, `/buscar/categorias/:id`,
 - Clases semánticas del tema (`bg-primary`, `text-brand`, `bg-whatsapp`, `bg-oferta`, `text-muted-foreground`…), no colores sueltos.
 - Espaciado con `gap-*` (no `space-y-*`); tamaños con `size-*`; iconos dentro de botones con `data-icon`.
 - Estados vacíos con `Empty`, carga con `Skeleton`, avisos con `toast` de sonner, formularios con `Field`.
-- Marca: naranja `#f97316` (primario, con texto navy para contraste) y navy `#03045e` (`brand`). Tipografía Google Sans, servida desde `public/`. El elemento distintivo es la utilidad `cinta-metrica`.
+- Marca: naranja `#f97316` (primario, con texto navy para contraste) y navy `#03045e` (`brand`). Tipografía Google Sans en un solo `.woff2` recortado a latín (`src/assets/fuentes`, precargado en `index.html`); si se cambia, regenerarlo recortado, nunca servir el `.ttf` completo. El elemento distintivo es la utilidad `cinta-metrica`.
 - Banners **fijos y estáticos** en `src/config/sitio.ts`.
 - **100% mobile first.** Se diseña y se revisa primero en ~360 px; escritorio (`lg`) es la ampliación.
   - Debajo de `lg`: barra de navegación inferior de ancho completo (`src/layout/barra-inferior.tsx`: Inicio, Buscar, Categorías, WhatsApp). El layout reserva abajo exactamente su alto (`--barra-inferior` + área segura): nada de huecos ni elementos flotantes que tapen contenido.
